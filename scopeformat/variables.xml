@@ -64,7 +64,23 @@
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),Global.Fanart) | Control.HasFocus(9010) + String.IsEqual(Container(9010).ListItem.Property(background),Global.Fanart)">$INFO[Window(Home).Property(script.grab.fanart.Global.FanArt)]</value>
 		<value condition="String.IsEqual(Container(9000).ListItem.Property(background),Weather.Fanart) | Control.HasFocus(9010) + String.IsEqual(Container(9010).ListItem.Property(background),Weather.Fanart)">$INFO[Skin.String(weatherfanart.path)]$INFO[Window(Weather).Property(Current.FanartCode)]$VAR[WeatherBackgroundTypeVar]</value>
 		<value condition="!String.IsEmpty(Container(9000).ListItem.Property(background))">$INFO[Container(9000).ListItem.Property(background)]</value>
+		<!-- ScopeNox main menu items expose MultiFanart as Thumb, not the Skin Shortcuts background property. -->
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(BGType),3) + String.IsEqual(Container(9000).ListItem.Thumb,1) + !String.IsEmpty(Window(Home).Property(script.grab.fanart.Movie.FanArt))">$INFO[Window(Home).Property(script.grab.fanart.Movie.FanArt)]</value>
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(BGType),3) + String.IsEqual(Container(9000).ListItem.Thumb,2) + !String.IsEmpty(Window(Home).Property(script.grab.fanart.TV.FanArt))">$INFO[Window(Home).Property(script.grab.fanart.TV.FanArt)]</value>
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(BGType),3) + String.IsEqual(Container(9000).ListItem.Thumb,3) + !String.IsEmpty(Window(Home).Property(script.grab.fanart.Video.FanArt))">$INFO[Window(Home).Property(script.grab.fanart.Video.FanArt)]</value>
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(BGType),3) + String.IsEqual(Container(9000).ListItem.Thumb,4) + !String.IsEmpty(Window(Home).Property(script.grab.fanart.Music.FanArt))">$INFO[Window(Home).Property(script.grab.fanart.Music.FanArt)]</value>
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(BGType),3) + String.IsEqual(Container(9000).ListItem.Thumb,5) + !String.IsEmpty(Window(Home).Property(script.grab.fanart.Global.FanArt))">$INFO[Window(Home).Property(script.grab.fanart.Global.FanArt)]</value>
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(BGType),6) + !String.IsEmpty(Skin.String(weatherfanart.path)) + !String.IsEmpty(Window(Weather).Property(Current.FanartCode))">$INFO[Skin.String(weatherfanart.path)]$INFO[Window(Weather).Property(Current.FanartCode)]$VAR[WeatherBackgroundTypeVar]</value>
+		<value condition="String.IsEqual(Container(9000).ListItem.Property(BGType),7) + !String.IsEmpty(Container(9034).ListItem.Art(fanart))">$INFO[Container(9034).ListItem.Art(fanart)]</value>
+		<value condition="[String.IsEqual(Container(9000).ListItem.Property(BGType),1) | String.IsEqual(Container(9000).ListItem.Property(BGType),2)] + !String.IsEmpty(Container(9000).ListItem.Thumb)">$INFO[Container(9000).ListItem.Thumb]</value>
+		<!-- Live-case backgrounds (types 4 and 5) are drawn separately in Includes_LiveBG.xml. -->
 		<value condition="!String.IsEmpty(Skin.String(CustomDefaultBackground.path))">$INFO[Skin.String(CustomDefaultBackground.path)]</value>
+		<value>special://skin/extras/backgrounds/2.jpg</value>
+	</variable>
+	<!-- Kodi image:// URLs end in a slash but represent a single texture, not a folder. -->
+	<expression name="HomeBackgroundIsFolder">!String.StartsWith(Control.GetLabel(9039),image://) + [String.EndsWith(Control.GetLabel(9039),/) | String.EndsWith(Control.GetLabel(9039),\) | [Player.HasAudio + Skin.HasSetting(Enable.ArtistSlideshowOnHome) + !String.IsEmpty(Window(Visualisation).Property(ArtistSlideshow)) + String.IsEqual(Control.GetLabel(9039),Window(Visualisation).Property(ArtistSlideshow))] | [String.IsEqual(Container(9000).ListItem.Property(BGType),2) + String.IsEqual(Control.GetLabel(9039),Container(9000).ListItem.Thumb)]]</expression>
+	<variable name="HomeBackgroundFolderVar">
+		<value condition="$EXP[HomeBackgroundIsFolder]">$INFO[Control.GetLabel(9039)]</value>
 	</variable>
 	<variable name="WidgetFanartVar">
 		<value condition="!String.IsEmpty(Container(8000).ListItem.Art(fanart)) + Control.HasFocus(8000)">$INFO[Container(8000).ListItem.Art(fanart)]</value>

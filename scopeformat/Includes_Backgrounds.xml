@@ -172,14 +172,33 @@
 	<include name="BackgroundSlideshowTime60"><timeperimage>60000</timeperimage></include>
 	<include name="BackgroundSlideshowTime300"><timeperimage>300000</timeperimage></include>
 	<include name="HomeFanart">
-		<control type="multiimage">
-			<description>Normal Default Background Image</description>
+		<!-- Expose the resolved source as an info label so both controls use the same folder test. -->
+		<control type="label" id="9039">
+			<description>Resolved home background path</description>
+			<left>-3000</left>
+			<top>-3000</top>
+			<width>1920</width>
+			<height>40</height>
+			<font>font13</font>
+			<label>$VAR[HomeBackgroundVar]</label>
+		</control>
+		<control type="image">
+			<description>Single home background image</description>
 			<include>FullscreenDimensions</include>
-			<imagepath fallback="special://skin/extras/backgrounds/2.jpg" background="true">$VAR[HomeBackgroundVar]</imagepath>
-			<include>BackgroundSlideshowTiming</include>
-			<visible>![ControlGroup(9003).HasFocus() | ControlGroup(9004).HasFocus()]</visible>
+			<texture fallback="special://skin/extras/backgrounds/2.jpg" background="true">$VAR[HomeBackgroundVar]</texture>
+			<fadetime>1000</fadetime>
+			<visible>!$EXP[HomeBackgroundIsFolder] + ![ControlGroup(9003).HasFocus() | ControlGroup(9004).HasFocus()]</visible>
 			<include>VisibleFadeAnimation</include>
-      <aspectratio align="center">keep</aspectratio>
+			<aspectratio align="center">keep</aspectratio>
+		</control>
+		<control type="multiimage">
+			<description>Home background folder slideshow</description>
+			<include>FullscreenDimensions</include>
+			<imagepath fallback="special://skin/extras/backgrounds/2.jpg" background="true">$VAR[HomeBackgroundFolderVar]</imagepath>
+			<include>BackgroundSlideshowTiming</include>
+			<visible>$EXP[HomeBackgroundIsFolder] + ![ControlGroup(9003).HasFocus() | ControlGroup(9004).HasFocus()]</visible>
+			<include>VisibleFadeAnimation</include>
+			<aspectratio align="center">keep</aspectratio>
 		</control>
 		<control type="image">
 			<description>Widget background image</description>
